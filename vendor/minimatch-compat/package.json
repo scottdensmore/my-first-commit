@@ -1,8 +1,8 @@
 {
   "name": "@scottdensmore/minimatch-compat",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
-  "description": "Private legacy API adapter delegating matching to unmodified minimatch 11.0.1",
+  "description": "Private legacy API adapter delegating matching to unmodified minimatch 11.0.10",
   "license": "MIT",
   "type": "commonjs",
   "main": "./index.cjs",
@@ -32,6 +32,6 @@
     "node": "18 || 20 || >=22"
   },
   "dependencies": {
-    "upstream-minimatch": "npm:minimatch@11.0.1"
+    "upstream-minimatch": "npm:minimatch@11.0.10"
   }
 }
