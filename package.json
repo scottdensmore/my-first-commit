@@ -50,7 +50,7 @@
     "tailwindcss": "^4",
     "typescript": "^5",
     "vitest": "^4.1.11",
-    "@scottdensmore/minimatch-compat": "https://raw.githubusercontent.com/scottdensmore/my-first-commit/c0e4d986ea9c65a23fce7c26da3986fedd53f385/vendor/minimatch-compat-1.0.0.tgz"
+    "@scottdensmore/minimatch-compat": "https://raw.githubusercontent.com/scottdensmore/my-first-commit/8bf8ad7d80f258f4c03f5174eeb4b658ab652ecc/vendor/minimatch-compat-1.0.1.tgz"
   },
   "overrides": {
     "braces": "https://raw.githubusercontent.com/scottdensmore/my-first-commit/03ff3e222cab6e2534b94d2eca7a2698b8ae53a0/vendor/braces-3.0.4.tgz",
