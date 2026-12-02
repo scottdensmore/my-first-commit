@@ -11,7 +11,7 @@ describe("fixed minimatch compatibility", () => {
     expect(metadata.name).toBe("@scottdensmore/minimatch-compat");
     const upstream = adapterRequire("upstream-minimatch/package.json");
     expect(upstream.name).toBe("minimatch");
-    expect(upstream.version).toBe("11.0.1");
+    expect(upstream.version).toBe("11.0.10");
   });
 
   it.each([
@@ -81,13 +81,14 @@ describe("fixed minimatch compatibility", () => {
 
   it("bounds the advisory's first phase pattern amplification", () => {
     const pattern = "root/" + Array.from({ length: 12 }, (_, i) => `**/../dir${i}`).join("/");
-    const compiled = new matcher.Minimatch(pattern, { optimizationLevel: 2, braceExpandMax: 32 });
-    expect(compiled.globParts.length).toBeLessThanOrEqual(32);
+    expect(
+      () => new matcher.Minimatch(pattern, { optimizationLevel: 2, braceExpandMax: 32 }),
+    ).toThrow(RangeError);
   });
 
   it("skips quadratic deduplication for more than 1000 pattern alternatives", () => {
     const compiled = new matcher.Minimatch("*.js");
     const alternatives = Array.from({ length: 1001 }, (_, i) => [`dir${i}`, "**"]);
-    expect(compiled.secondPhasePreProcess(alternatives)).toBe(alternatives);
+    expect(compiled.secondPhasePreProcess(alternatives)).toStrictEqual(alternatives);
   });
 });

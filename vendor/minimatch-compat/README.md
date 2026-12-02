@@ -1,9 +1,9 @@
 # Private minimatch compatibility adapter
 
 This package exposes the legacy callable CommonJS API and modern named/ESM API while delegating
-all matching to the unmodified, exactly pinned npm package minimatch 11.0.1. The direct dependency
+all matching to the unmodified, exactly pinned npm package minimatch 11.0.10. The direct dependency
 is installed under the alias upstream-minimatch so the project's minimatch override cannot recur.
-Its actual package name/version remain minimatch/11.0.1 in the dependency and npm audit graph.
+Its actual package name/version remain minimatch/11.0.10 in the dependency and npm audit graph.
 
 No matching algorithm is copied from minimatch 3 or 10. The adapter restores the makeRe(...).test(...) predicate used by the locked import rule through
 the upstream matcher and wraps defaults without mutating the upstream singleton. makeRe does not
