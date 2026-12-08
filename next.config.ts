@@ -69,6 +69,9 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   agentRules: false,
+  experimental: {
+    agentUpgrade: false,
+  },
   env: {
     NEXT_PUBLIC_APP_RELEASE: appRelease,
     NEXT_PUBLIC_APP_RELEASE_URL: appReleaseUrl,
