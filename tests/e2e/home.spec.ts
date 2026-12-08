@@ -45,6 +45,11 @@ async function searchForUsername(page: Page, username: string) {
   await searchButton.click();
 }
 
+function appStatus(page: Page) {
+  // Scope to `<main>` so Next.js DevTools' portal indicator (`role="status"`) cannot collide.
+  return page.getByRole("main").getByRole("status");
+}
+
 function captureReactRenderErrors(page: Page) {
   const renderErrors: string[] = [];
   const recordIfRenderError = (message: string) => {
@@ -264,7 +269,7 @@ test(
       "aria-describedby",
       "username-hint username-validation",
     );
-    await expect(page.getByRole("status")).toContainText("Use only letters, numbers, and hyphens.");
+    await expect(appStatus(page)).toContainText("Use only letters, numbers, and hyphens.");
     await expect(searchButton).toBeDisabled();
 
     await searchBox.press("Enter");
@@ -280,7 +285,7 @@ test("invalid shared URLs hydrate cleanly and show validation", async ({ page })
 
   const searchBox = page.getByRole("searchbox", { name: "GitHub username" });
   await expect(searchBox).toHaveValue("octo_cat");
-  await expect(page.getByRole("status")).toContainText("Use only letters, numbers, and hyphens.");
+  await expect(appStatus(page)).toContainText("Use only letters, numbers, and hyphens.");
   await expect(searchBox).toBeFocused();
   expect(renderErrors).toEqual([]);
 });
@@ -599,7 +604,7 @@ test.describe("local mocked commit search states", () => {
 
     await page.getByRole("button", { name: "Copy result" }).click();
 
-    await expect(page.getByRole("status")).toContainText("Result copied.");
+    await expect(appStatus(page)).toContainText("Result copied.");
   });
 
   test("copying a result always answers the visitor", { tag: ["@webkit"] }, async ({ page }) => {
@@ -619,7 +624,7 @@ test.describe("local mocked commit search states", () => {
     // One of the three `copyResult` outcomes: copied, refused, or unavailable. Which one depends
     // on the engine's clipboard policy, and pinning a particular one here would assert the
     // policy rather than the app's handling of it.
-    await expect(page.getByRole("status")).toContainText(
+    await expect(appStatus(page)).toContainText(
       /Result copied\.|Could not copy result\.|Copy is not available in this browser\./,
     );
     expect(pageErrors).toEqual([]);
@@ -755,7 +760,7 @@ test.describe("local mocked commit search states", () => {
 
     await page.getByRole("button", { name: "Copy result" }).click();
 
-    await expect(page.getByRole("status")).toContainText(
+    await expect(appStatus(page)).toContainText(
       "Could not copy result. Use the commit link instead.",
     );
   });
@@ -869,7 +874,7 @@ test.describe("local mocked commit search states", () => {
     await searchForUsername(page, "e2e-empty");
 
     await expect(page.getByRole("heading", { name: "No public commits found." })).toBeVisible();
-    await expect(page.getByRole("status")).toContainText("No public commits found.");
+    await expect(appStatus(page)).toContainText("No public commits found.");
     await expect(page.getByText(/GitHub commit search indexing can lag/i)).toBeVisible();
     await expect(page.getByRole("heading", { name: "Check a known public profile" })).toBeVisible();
     await expect(
