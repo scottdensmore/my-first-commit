@@ -266,11 +266,11 @@ available for inspection. A future patch update must deliberately update these p
 
 ### Minimatch compatibility and audit
 
-The minimatch override uses a small private adapter over the unmodified npm release 11.0.10,
-which fixes GHSA-g3hv-75wg-m249, GHSA-cf2h-pxjq-68xw, and GHSA-c859-jr93-m5j4. This restores the
-callable CommonJS export and makeRe/defaults helpers needed by older ESLint plugins while also
-exporting the modern named and ESM APIs.
-The upstream package remains visible as minimatch 11.0.10 under the upstream-minimatch npm alias;
+The minimatch override uses a small private adapter over the unmodified npm release 11.0.31,
+which fixes GHSA-g3hv-75wg-m249, GHSA-cf2h-pxjq-68xw, GHSA-c859-jr93-m5j4, and GHSA-p9q2-3w37-w9wr.
+This restores the callable CommonJS export and makeRe/defaults helpers needed by older ESLint
+plugins while also exporting the modern named and ESM APIs.
+The upstream package remains visible as minimatch 11.0.31 under the upstream-minimatch npm alias;
 no advisory is suppressed, package version disguised, or audit threshold relaxed.
 
 Source is in `vendor/minimatch-compat/`. Its deterministic archive is pinned to a full Git commit
