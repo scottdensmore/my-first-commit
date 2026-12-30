@@ -11,7 +11,7 @@ describe("fixed minimatch compatibility", () => {
     expect(metadata.name).toBe("@scottdensmore/minimatch-compat");
     const upstream = adapterRequire("upstream-minimatch/package.json");
     expect(upstream.name).toBe("minimatch");
-    expect(upstream.version).toBe("11.0.10");
+    expect(upstream.version).toBe("11.0.31");
   });
 
   it.each([
